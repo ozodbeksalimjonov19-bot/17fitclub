@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17Fit — Biz haqimizda</title>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+        body {
+            background: url('clb.jpg') no-repeat center center fixed;
+            background-size: cover;
+        }
+        header {
+            background: linear-gradient(315deg, #000000 0%, #242124 74%);
+            padding: 25px 0;
+            box-shadow: 0 2px 15px rgba(255,255,255,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid rgba(255,255,255,0.25);
+        }
+
+        header nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        header nav ul li a {
+            text-decoration: none;
+            color: #f5f5f5;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        header nav ul li a:hover {
+            color: #ffffff;
+            box-shadow: 0 0 10px #ffffff55;
+            background: #ffffff10;
+        }
+
+        #about {
+            padding: 80px 20px;
+            color: white;
+            text-align: center;
+        }
+
+        #about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #about p {
+            font-size: 1.2rem;
+            color: #ddd;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .about-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .about-img {
+            width: 220px;
+            border-radius: 10px;
+        }
+
+        .about-text {
+            max-width: 500px;
+            text-align: left;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+        }
+
+        .about-text p {
+            color: #ccc;
+            font-size: 1.05rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 50px;
+            opacity: 0;
+            transition: 1s ease;
+        }
+
+        .stat-item {
+            font-size: 2.2rem;
+            color: #fff;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .stat-item p {
+            font-size: 1.2rem;
+            color: #ddd;
+        }
+
+        .show-on-scroll {
+            opacity: 1;
+        }
+
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .social-icon {
+            width: 35px;
+            transition: 0.3s;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="index.html">BOSH SAHIFA</a></li>
+            <li><a href="courses.html">KURSLAR</a></li>
+            <li><a href="about.html">BIZ HAQIMIZDA</a></li>
+            <li><a href="aloqa.html">ALOQA</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="about">
+    <h2>Biz haqimizda</h2>
+    <p>17fit eng yaxshi fitnes tajribasini taqdim etishni maqsad qiladi...</p>
+
+    <div class="about-content">
+        <img src="logo.png" class="about-img" alt="Jamoamiz">
+        <div class="about-text">
+            <h3>Bizning Jamoamiz</h3>
+            <p>3ta asosiy murabbiylar, 15dan ziyod tajribali mutaxassislar...</p>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <h3>1000+</h3>
+            <p>Muvoffaqiyatli mijozlar</p>
+        </div>
+
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Muvoffaqiyatli murabbiylar</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-content">
+
+        <div class="contact-info">
+            <h4>Biz bilan bog'laning:</h4>
+            <p>📞 +998 90 123 45 67</p>
+            <p>📍 Navoiy, Uzbekistan</p>
+            <p>✉️ 17fitclub@gmail.com</p>
+        </div>
+
+        <div>
+            <h4>Ijtimoiy sahifalar:</h4>
+            <a href="#"><img class="social-icon" src="https://cdn-icons-png.flaticon.com/128/2111/2111646.png"></a>
+            <a href="#"><img class="social-icon" src="https://cdn-icons-png.flaticon.com/128/15713/15713420.png"></a>
+            <a href="#"><img class="social-icon" src="https://cdn-icons-png.flaticon.com/128/3670/3670147.png"></a>
+        </div>
+
+    </div>
+
+    <p style="color:#aaa; margin-top:20px;">© 2025 17fit. Barcha huquqlar himoyalangan.</p>
+</footer>
+
+<script>
+    const statsSection = document.querySelector('.stats');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show-on-scroll');
+            }
+        });
+    }, { threshold: 0.4 });
+
+    observer.observe(statsSection);
+</script>
+
+</body>
+</html>

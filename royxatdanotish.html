@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f7f7f9;
+            color: #222;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh
+        }
+        .card {
+            background: #535353a6;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, .08);
+            max-width: 480px;
+            width: 100%;
+            opacity: 1;
+            
+        }
+        h1 {
+            font-size: 20px;
+            margin: 0 0 12px;
+            color: #d0d4d9;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            margin: 10px 0 6px;
+            color: #d0d4d9;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #d0d4d9;
+            border-radius: 6px;
+            box-sizing: border-box;
+            opacity: 0.7;
+            
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 14px
+        }
+        .btn {
+            padding: 9px 14px;
+            border-radius: 6px;
+            border: 0;
+            cursor: pointer;
+            font-weight: 600
+        }
+        
+        
+     .btn-primary {
+      background: linear-gradient(90deg, #007bff91, #00b4d8b9);
+      color: white;
+      border: none;
+     
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+
+    }
+        .btn-secondary {
+            background: #eee;
+            color: #333
+        }
+        .note {
+            font-size: 13px;
+            color: #555;
+            margin-top: 8px
+        }
+        a.back {
+            display: inline-block;
+            margin-bottom: 12px;
+            color: #333;
+            text-decoration: none;
+            font-size: 13px
+        }
+    </style>
+</head>
+
+<body style="background-image: url('clb.jpg');">
+<div class="card" role="main">
+    <a href="index.html" class="back">&larr; Bosh sahifaga qaytish</a>
+    <h1>Ro'yxatdan o'tish</h1>
+    
+    <form id="regForm" novalidate>
+        <label for="name">Ism</label>
+        <input class="name" id="name" name="name" type="text" placeholder="Ismingiz" required>
+
+        <label for="phone">Telefon</label>
+        <input id="phone" name="phone" type="tel" placeholder="+998 9x xxx xx xx" required>
+
+        <label for="address">Manzil</label>
+        <input id="address" name="address" type="text" placeholder="Manzilingiz" required>
+
+        <label for="course">Qaysi kurs?</label>
+        <select id="course" name="course" required style="
+            width: 100%; 
+            padding: 12px 15px; 
+            margin-bottom: 15px; 
+            border: none; 
+            border-radius: 5px; 
+            background-color: #505050; 
+            color: #f0f0f0; 
+            font-size: 16px; 
+            box-sizing: border-box;
+            /* Brauzerning standart ko'rinishini o'chirish */
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        ">
+            <option value="" disabled selected style="background-color: #333333; color: #b0b0b0;">Kursni tanlang...</option>
+            <option value="Dasturlash asoslari" style="background-color: #333333; color: #f0f0f0;">Fitnes</option>
+            <option value="Veb-dizayn (Front-end)" style="background-color: #333333; color: #f0f0f0;">Yoga</option>
+            <option value="Python dasturlash" style="background-color: #333333; color: #f0f0f0;">Bootcamp</option>
+          
+        </select>
+        <div class="actions">
+            <a href="index.html"><button type="button" class="btn btn-secondary" id="cancelBtn">Bekor qilish</button></a>
+            <button type="submit" class="btn btn-primary btn-nigga">Ro'yxatdan o'tish</button>
+        </div>
+
+        <p style="color: white;" class="note">Formani to'ldiring — Ism, Telefon va Manzil majburiy.</p>
+    </form>
+</div>
+
+
+<script>
+    const regForm = document.getElementById('regForm');
+
+    regForm.addEventListener('submit', function(event) {
+        
+        if (!regForm.checkValidity()) {
+            return; 
+        }
+
+        event.preventDefault(); 
+        
+        const nameInput = document.getElementById('name').value;
+        
+        alert(`Arizangiz qabul qilindi! Sizga aloqaga chiqamiz, ${nameInput || 'hurmatli mijoz'}!`);
+
+        window.location.href = "index.html"; 
+    });
+</script>
+
+</body>
+
+</html>
